@@ -386,7 +386,91 @@
     return show;
   }
 
+  /* ---------- Formular-Bindung ---------- */
+  function setPath(obj, path, val) {
+    const parts = path.split(".");
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (o[parts[i]] === undefined || o[parts[i]] === null) o[parts[i]] = {};
+      o = o[parts[i]];
+    }
+    o[parts[parts.length - 1]] = val;
+  }
+  function getPath(obj, path) { return path.split(".").reduce((o, p) => (o == null ? o : o[p]), obj); }
+  /** Verbindet alle [data-bind="pfad"]-Felder in root mit obj. */
+  function bind(root, obj, { onInput, onChange } = {}) {
+    $$("[data-bind]", root).forEach((el) => {
+      const path = el.dataset.bind;
+      const read = () => (el.type === "checkbox" ? el.checked : el.value);
+      el.addEventListener("input", () => { setPath(obj, path, read()); if (onInput) onInput(path, el); });
+      el.addEventListener("change", () => { setPath(obj, path, read()); if (onChange) onChange(path, el); });
+    });
+  }
+
+  /* ---------- Bilder (IndexedDB, damit localStorage nicht vollläuft) ---------- */
+  const idb = (() => {
+    let dbp;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      const r = indexedDB.open("klarwerk-files", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("files");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }));
+    const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction("files", mode); const st = t.objectStore("files"); const r = fn(st); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); };
+    return {
+      put: (k, v) => tx("readwrite", (s) => s.put(v, k)),
+      get: (k) => tx("readonly", (s) => s.get(k)),
+      del: (k) => tx("readwrite", (s) => s.delete(k))
+    };
+  })();
+
+  /** Bilddatei → verkleinerte JPEG-DataURL */
+  function resizeImage(file, max = 1280, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  /** Unterschriftenfeld auf einem <canvas>. Gibt {clear, toDataURL, isEmpty} zurück. */
+  function signaturePad(canvas, onEnd) {
+    const ctx2 = canvas.getContext("2d");
+    let drawing = false, empty = true, last = null;
+    const fit = () => {
+      const r = canvas.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+      const data = empty ? null : canvas.toDataURL();
+      canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+      ctx2.scale(dpr, dpr); ctx2.lineWidth = 2.2; ctx2.lineCap = "round"; ctx2.lineJoin = "round"; ctx2.strokeStyle = "#111";
+      if (data) { const im = new Image(); im.onload = () => ctx2.drawImage(im, 0, 0, r.width, r.height); im.src = data; }
+    };
+    const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    canvas.style.touchAction = "none";
+    canvas.addEventListener("pointerdown", (e) => { drawing = true; last = pos(e); canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drawing) return; const p = pos(e);
+      ctx2.beginPath(); ctx2.moveTo(last.x, last.y); ctx2.lineTo(p.x, p.y); ctx2.stroke(); last = p; empty = false;
+    });
+    const end = () => { if (drawing) { drawing = false; if (onEnd) onEnd(); } };
+    canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+    fit();
+    return {
+      clear() { ctx2.clearRect(0, 0, canvas.width, canvas.height); empty = true; },
+      isEmpty: () => empty,
+      toDataURL: () => (empty ? "" : canvas.toDataURL("image/png")),
+      load(url) { if (!url) return; const im = new Image(); im.onload = () => { const r = canvas.getBoundingClientRect(); ctx2.drawImage(im, 0, 0, r.width, r.height); empty = false; }; im.src = url; }
+    };
+  }
+
   window.Studio = {
+    setPath, getPath, bind, idb, resizeImage, signaturePad,
     $, $$, esc, uid, eur, num, fmtNum, round2, numFmt, dateDE, todayISO, daysBetween,
     store, download, exportBackup, importBackup, toCSV, toast, modal, confirmDialog,
     isPro, requirePro, openPaywall, openProManager, refreshProUI, printDoc, init, tabs, config: CFG

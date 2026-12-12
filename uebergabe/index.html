@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wohnungsübergabeprotokoll online erstellen – mit Unterschrift & Fotos</title>
+  <meta name="description" content="Übergabeprotokoll für Einzug und Auszug direkt auf dem Handy ausfüllen: Räume, Mängel, Zählerstände, Schlüssel, Fotos und Unterschrift auf dem Bildschirm. Sofort als PDF." />
+  <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔑</text></svg>" />
+  <style>
+    :root { --accent: #0f7f8a; }
+    .state-btns { display: inline-flex; border: 1px solid #cfd5dd; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .state-btns button { font: inherit; font-size: .82rem; font-weight: 600; border: 0; background: var(--surface); padding: 7px 10px; cursor: pointer; color: var(--muted); }
+    .state-btns button + button { border-left: 1px solid #cfd5dd; }
+    .state-btns button.on[data-v="ok"] { background: var(--ok-soft); color: var(--ok); }
+    .state-btns button.on[data-v="gebrauch"] { background: var(--warn-soft); color: var(--warn); }
+    .state-btns button.on[data-v="mangel"] { background: var(--bad-soft); color: var(--bad); }
+    .item-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .item-row:last-child { border-bottom: 0; }
+    .item-row .item-name { flex: 1; min-width: 130px; font-weight: 500; }
+    .item-row .item-note { flex-basis: 100%; }
+    .item-row .prev { flex-basis: 100%; font-size: .8rem; color: var(--muted); }
+    .room-card summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 1.05rem; }
+    .room-card summary::-webkit-details-marker { display: none; }
+    .room-card summary::after { content: "▾"; color: var(--muted); }
+    .room-card[open] summary::after { content: "▴"; }
+    .photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .photos .ph { position: relative; width: 92px; height: 92px; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+    .photos .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .photos .ph button { position: absolute; top: 3px; right: 3px; border: 0; border-radius: 99px; width: 22px; height: 22px; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; font-size: 12px; }
+    .sigpad { width: 100%; height: 150px; border: 1px dashed #b8c0cc; border-radius: 8px; background: #fff; display: block; }
+    .doc .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .doc .photo-grid img { width: 100%; height: 120px; object-fit: cover; border-radius: 4px; }
+    .doc .st-ok { color: #1a7f4b; } .doc .st-gebrauch { color: #9a6200; } .doc .st-mangel { color: #b42318; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <span class="eyebrow">Für Vermieter & Mieter</span>
+        <h1>Das Übergabeprotokoll, direkt auf dem Handy.</h1>
+        <p class="lead">Raum für Raum durchklicken, Mängel fotografieren, Zählerstände und Schlüssel erfassen, beide unterschreiben auf dem Bildschirm. Das PDF ist sofort fertig. So gibt es beim Auszug keinen Streit um die Kaution.</p>
+        <ul class="hero-points">
+          <li>Einzug & Auszug</li>
+          <li>Unterschrift auf dem Display</li>
+          <li>Funktioniert auch offline in der Wohnung</li>
+          <li>Keine Anmeldung</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container no-print" id="app">
+      <div class="app-layout">
+        <aside class="card" style="padding:14px">
+          <div class="row-between mb-2"><strong>Protokolle</strong><button class="btn btn-sm btn-primary" id="btn-new">+ Neu</button></div>
+          <ul class="side-list" id="list"></ul>
+          <hr style="border:0;border-top:1px solid var(--line);margin:14px 0" />
+          <div class="stack">
+            <button class="btn btn-sm btn-block" id="btn-backup">⬇ Backup speichern</button>
+            <button class="btn btn-sm btn-block" id="btn-restore">⬆ Backup laden</button>
+          </div>
+          <div class="limit-bar mt-2" data-if-free><span>Kostenlos: 1 Protokoll, ohne Fotos</span></div>
+        </aside>
+        <div id="editor"></div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="container">
+        <h2>Warum ein gutes Protokoll so wichtig ist</h2>
+        <div class="grid grid-3 mt-2">
+          <div class="card"><h3>💶 Kaution sichern</h3><p class="muted mb-0">Ohne Protokoll ist schwer zu beweisen, ob ein Kratzer schon da war. Mit Fotos und Unterschrift ist die Sache klar.</p></div>
+          <div class="card"><h3>⚡ Zählerstände</h3><p class="muted mb-0">Strom, Gas, Wasser und Heizung am Übergabetag festhalten, damit die Abrechnung später stimmt.</p></div>
+          <div class="card"><h3>🔑 Schlüssel</h3><p class="muted mb-0">Wie viele Schlüssel wurden übergeben? Ein fehlender Schlüssel kann teuer werden, besonders bei Schließanlagen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print" id="preise">
+      <div class="container">
+        <h2>Preise</h2>
+        <div class="pricing mt-2">
+          <div class="price-card">
+            <h3>Kostenlos</h3><div class="price">0 €</div>
+            <ul>
+              <li>1 Protokoll gleichzeitig</li>
+              <li>Alle Räume, Zähler & Schlüssel</li>
+              <li>Unterschrift auf dem Bildschirm</li>
+              <li>PDF mit Wasserzeichen</li>
+              <li class="no">Fotos im Protokoll</li>
+              <li class="no">Auszug mit Einzug vergleichen</li>
+            </ul>
+            <a class="btn btn-block" href="#app">Kostenlos starten</a>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro <span class="badge badge-pro">für Vermieter</span></h3>
+            <div class="price" data-price></div>
+            <div class="muted" style="font-size:.88rem">oder <span data-price-yearly></span> · monatlich kündbar</div>
+            <ul>
+              <li>Unbegrenzt viele Protokolle</li>
+              <li>Fotos direkt im PDF</li>
+              <li>Auszugsprotokoll aus Einzugsprotokoll erstellen, mit Vergleich</li>
+              <li>PDF ohne Wasserzeichen</li>
+              <li>Eigene Räume & Vorlagen</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-paywall>Pro holen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="narrow faq">
+        <h2>Häufige Fragen</h2>
+        <details><summary>Ist ein Übergabeprotokoll Pflicht?</summary><p>Nein, aber dringend zu empfehlen. Wurde ein Protokoll von beiden unterschrieben, kann später in der Regel niemand mehr Mängel geltend machen, die darin nicht stehen.</p></details>
+        <details><summary>Ist eine Unterschrift auf dem Handy gültig?</summary><p>Als Beweismittel ja: Das Protokoll dokumentiert, was beide gesehen und bestätigt haben. Am sichersten schickst du beiden Parteien direkt danach das PDF.</p></details>
+        <details><summary>Brauche ich Internet in der Wohnung?</summary><p>Nein. Wenn die Seite einmal geladen ist, funktioniert das Ausfüllen auch ohne Internet. Alles wird auf deinem Gerät gespeichert.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
