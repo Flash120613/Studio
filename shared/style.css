@@ -85,12 +85,12 @@ small, .muted { color: var(--muted); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 860px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); } }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .row-between { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .stack > * + * { margin-top: 12px; }
 .app-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
-@media (max-width: 900px) { .app-layout { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .app-layout { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Formulare ---------- */
 .field { display: flex; flex-direction: column; gap: 5px; }
@@ -179,7 +179,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: .93rem; }
 
 /* ---------- Preise ---------- */
 .pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 760px; }
-@media (max-width: 640px) { .pricing { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .pricing { grid-template-columns: minmax(0, 1fr); } }
 .price-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
 .price-card.featured { border: 2px solid var(--accent); box-shadow: var(--shadow); }
 .price-card .price { font-size: 2rem; font-weight: 800; margin: 6px 0 2px; }
@@ -270,3 +270,14 @@ body.print-mode > *:not(.print-root) { display: none !important; }
 .tnum { font-variant-numeric: tabular-nums; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 kbd { font-family: var(--mono); font-size: .85em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+
+/* ---------- Mobil: Kopfzeile kompakt ---------- */
+@media (max-width: 640px) {
+  .header-nav a { display: none; }
+  .logo small { display: none; }
+  .hero { padding: 28px 0 18px; }
+  .card { padding: 16px; }
+}
+.app-layout > *, .grid > * { min-width: 0; }
+.btn-block { white-space: normal; text-align: center; }
+@media (max-width: 640px) { .modal { padding: 20px; } }

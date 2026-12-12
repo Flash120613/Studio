@@ -10,7 +10,7 @@
   <style>
     :root { --accent: #1f7a44; }
     .quick { display: grid; grid-template-columns: 145px 90px minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) 120px auto; gap: 8px; align-items: end; }
-    @media (max-width: 1000px) { .quick { grid-template-columns: 1fr 1fr; } .quick .wide { grid-column: 1 / -1; } }
+    @media (max-width: 1000px) { .quick { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .quick .wide { grid-column: 1 / -1; } }
     .typ-toggle { display: inline-flex; border: 1px solid #cfd5dd; border-radius: 8px; overflow: hidden; }
     .typ-toggle button { font: inherit; font-size: .88rem; font-weight: 600; border: 0; padding: 8px 12px; background: var(--surface); cursor: pointer; color: var(--muted); }
     .typ-toggle button.on[data-typ="ein"] { background: var(--ok-soft); color: var(--ok); }

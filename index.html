@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klarwerk – Werkzeuge gegen Papierkram für Vermieter, Mieter, Vereine & Minijobs</title>
+  <meta name="description" content="Nebenkostenabrechnung, Übergabeprotokoll, Vereinskasse, Minijob-Stundenzettel und Nebenkosten-Check. Direkt im Browser, ohne Anmeldung, deine Daten bleiben auf deinem Gerät." />
+  <link rel="stylesheet" href="shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>" />
+  <style>
+    .tool-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s; border-top: 4px solid var(--c); }
+    .tool-card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(16,24,40,.1); }
+    .tool-card .emoji { font-size: 2rem; }
+    .tool-card .who { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--c); }
+    .tool-card p { color: var(--muted); flex: 1; }
+    .tool-card .go { font-weight: 600; color: var(--c); }
+    .trust { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    @media (max-width: 760px) { .trust { grid-template-columns: minmax(0, 1fr); } }
+    .trust div { text-align: center; padding: 18px; }
+    .trust .big { font-size: 1.8rem; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow" data-brand></span>
+        <h1>Papierkram, der sich selbst erledigt.</h1>
+        <p class="lead">Fünf kleine Werkzeuge für Aufgaben, die jedes Jahr wieder nerven: Nebenkosten abrechnen oder prüfen, Wohnungen übergeben, die Vereinskasse führen und Minijob-Stunden erfassen. Einfach im Browser öffnen, ohne Anmeldung.</p>
+        <ul class="hero-points"><li>Kostenlos starten</li><li>Keine Anmeldung</li><li>Daten bleiben auf deinem Gerät</li><li>Fertige PDFs</li></ul>
+      </div>
+    </section>
+
+    <section class="container" id="tools">
+      <div class="grid grid-3">
+        <a class="card tool-card" href="nebenkosten/" style="--c:#2f5bea">
+          <span class="emoji">🏠</span><span class="who">Für Vermieter</span>
+          <h3>Nebenkostenabrechnung</h3>
+          <p>Betriebskosten nach BetrKV tagesgenau verteilen, auch bei Mieterwechsel, Leerstand und Heizkostenverordnung. Für jede Mietpartei eine fertige Abrechnung als PDF.</p>
+          <span class="go">Abrechnung erstellen →</span>
+        </a>
+        <a class="card tool-card" href="uebergabe/" style="--c:#0f7f8a">
+          <span class="emoji">🔑</span><span class="who">Für Vermieter & Mieter</span>
+          <h3>Übergabeprotokoll</h3>
+          <p>Einzug oder Auszug Raum für Raum auf dem Handy dokumentieren, mit Zählerständen, Schlüsseln, Fotos und Unterschrift auf dem Bildschirm.</p>
+          <span class="go">Protokoll starten →</span>
+        </a>
+        <a class="card tool-card" href="nkcheck/" style="--c:#c2410c">
+          <span class="emoji">🔍</span><span class="who">Für Mieter</span>
+          <h3>Nebenkosten-Check</h3>
+          <p>In 5 Minuten prüfen, ob die Abrechnung stimmt: Fristen, unzulässige Kosten, Kürzungsrechte, auffällige Positionen. Dazu der fertige Widerspruch.</p>
+          <span class="go">Abrechnung prüfen →</span>
+        </a>
+        <a class="card tool-card" href="vereinskasse/" style="--c:#1f7a44">
+          <span class="emoji">🏆</span><span class="who">Für Kassenwarte</span>
+          <h3>Vereinskasse</h3>
+          <p>Kassenbuch mit Bar- und Bankkonten, Kassenbericht für die Mitgliederversammlung, Auswertung nach Sphären und Spendenbescheinigungen.</p>
+          <span class="go">Kasse öffnen →</span>
+        </a>
+        <a class="card tool-card" href="stundenzettel/" style="--c:#6a3fd1">
+          <span class="emoji">⏱️</span><span class="who">Für Minijobs</span>
+          <h3>Minijob-Stundenzettel</h3>
+          <p>Arbeitszeiten nach Mindestlohngesetz erfassen, mit Stempeluhr. Automatische Prüfung von 603-€-Grenze, Mindestlohn und Pausen.</p>
+          <span class="go">Zeiten erfassen →</span>
+        </a>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;background:var(--surface-2);box-shadow:none">
+          <h3>Alle Tools in einem Abo</h3>
+          <p class="muted">Du brauchst mehrere davon? Das Komplett-Abo schaltet Pro in allen fünf Tools frei.</p>
+          <div class="price" style="font-size:1.6rem;font-weight:800" data-bundle-price></div>
+          <a class="btn btn-primary mt-1" id="bundle-buy" href="#" target="_blank" rel="noopener">Komplett-Abo holen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container trust">
+        <div><div class="big">🔒</div><h3>Privat by Design</h3><p class="muted">Alles, was du eingibst, bleibt in deinem Browser. Wir haben keinen Server, der deine Daten sieht.</p></div>
+        <div><div class="big">⚡</div><h3>Sofort loslegen</h3><p class="muted">Kein Konto, keine App. Seite öffnen und anfangen, auch auf dem Handy.</p></div>
+        <div><div class="big">🧾</div><h3>Fertige Dokumente</h3><p class="muted">Jedes Tool erstellt ein sauberes PDF zum Versenden, Ausdrucken oder Abheften.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="shared/config.js"></script>
+  <script src="shared/app.js"></script>
+  <script>
+    Studio.init({ root: "." });
+    const b = Studio.config.bundle || {};
+    const a = document.getElementById("bundle-buy");
+    if (b.checkoutUrl) a.href = b.checkoutUrl; else a.onclick = (e) => { e.preventDefault(); Studio.toast("Bezahl-Link noch nicht eingerichtet (siehe README)"); };
+    document.title = document.title.replace("Klarwerk", Studio.config.brand);
+  </script>
+</body>
+</html>

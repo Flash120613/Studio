@@ -10,7 +10,7 @@
   <style>
     :root { --accent: #6a3fd1; }
     .entry-grid { display: grid; grid-template-columns: 150px 110px 110px 100px minmax(0,1fr) auto; gap: 8px; align-items: end; }
-    @media (max-width: 760px) { .entry-grid { grid-template-columns: 1fr 1fr; } .entry-grid .wide { grid-column: 1 / -1; } }
+    @media (max-width: 760px) { .entry-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .entry-grid .wide { grid-column: 1 / -1; } }
     .month-nav { display: flex; align-items: center; gap: 6px; }
     .month-nav strong { min-width: 150px; text-align: center; }
     .gauge { height: 12px; background: var(--surface-2); border-radius: 99px; overflow: hidden; position: relative; }
