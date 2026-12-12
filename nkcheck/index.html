@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nebenkostenabrechnung prüfen – kostenloser Check für Mieter</title>
+  <meta name="description" content="Nebenkostenabrechnung in 5 Minuten prüfen: Fristen, nicht umlagefähige Kosten, Heizkosten-Kürzungsrecht, Vergleich mit Durchschnittswerten und fertiger Widerspruch als PDF. Ohne Anmeldung." />
+  <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>" />
+  <style>
+    :root { --accent: #c2410c; }
+    .steps { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .steps button { font: inherit; font-size: .88rem; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+    .steps button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .steps button.done { color: var(--ok); border-color: #b7dfc8; }
+    .finding { display: flex; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .finding + .finding { margin-top: 8px; }
+    .finding .ico { font-size: 1.4rem; line-height: 1; }
+    .finding h4 { margin: 0 0 4px; font-size: 1rem; }
+    .finding p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .finding.bad { border-color: #f5c2bd; background: var(--bad-soft); }
+    .finding.warn { border-color: #f2d49b; background: var(--warn-soft); }
+    .finding.ok { border-color: #b7dfc8; background: var(--ok-soft); }
+    .finding.locked { filter: blur(3px); user-select: none; pointer-events: none; }
+    .savings { background: linear-gradient(135deg, var(--accent), #ea580c); color: #fff; border-radius: var(--radius); padding: 22px; }
+    .savings .big { font-size: 2.4rem; font-weight: 800; }
+    .q { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .q:last-child { border-bottom: 0; }
+    .yn { display: inline-flex; border: 1px solid #cfd5dd; border-radius: 8px; overflow: hidden; }
+    .yn button { font: inherit; font-size: .86rem; font-weight: 600; border: 0; padding: 6px 12px; background: var(--surface); cursor: pointer; color: var(--muted); }
+    .yn button + button { border-left: 1px solid #cfd5dd; }
+    .yn button.on { background: var(--accent-soft); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <span class="eyebrow">Für Mieter</span>
+        <h1>Ist deine Nebenkostenabrechnung richtig?</h1>
+        <p class="lead">Viele Nebenkostenabrechnungen enthalten Fehler. Prüfe deine in 5 Minuten: Fristen, unzulässige Kosten, Heizkosten-Kürzungsrecht und auffällig hohe Positionen. Wenn etwas nicht stimmt, bekommst du den fertigen Widerspruch zum Ausdrucken.</p>
+        <ul class="hero-points">
+          <li>Prüfung kostenlos</li>
+          <li>Keine Anmeldung, Daten bleiben bei dir</li>
+          <li>Widerspruchsschreiben als PDF</li>
+        </ul>
+      </div>
+    </section>
+    <section class="container no-print" id="app"><div class="card" id="editor"></div></section>
+
+    <section class="section no-print" id="preise">
+      <div class="container">
+        <h2>Preise</h2>
+        <p class="muted">Die Prüfung ist kostenlos. Pro lohnt sich, wenn du etwas gefunden hast und widersprechen willst. Oft bringt das ein Vielfaches des Preises zurück.</p>
+        <div class="pricing mt-2">
+          <div class="price-card">
+            <h3>Kostenlos</h3><div class="price">0 €</div>
+            <ul>
+              <li>Fristen-Check (Abrechnung zu spät?)</li>
+              <li>Unzulässige Kostenarten erkennen</li>
+              <li>Heizkosten-Kürzungsrecht</li>
+              <li>Geschätzte Ersparnis</li>
+              <li class="no">Vergleich mit Durchschnittswerten</li>
+              <li class="no">Fertiger Widerspruch als PDF</li>
+            </ul>
+            <a class="btn btn-block" href="#app">Jetzt prüfen</a>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro</h3><div class="price" data-price></div>
+            <div class="muted" style="font-size:.88rem">oder <span data-price-yearly></span> · monatlich kündbar</div>
+            <ul>
+              <li>Alles aus der kostenlosen Prüfung</li>
+              <li>Vergleich jeder Position mit Durchschnittswerten</li>
+              <li>Widerspruchsschreiben, fertig formuliert, als PDF</li>
+              <li>Anforderung der Belegeinsicht</li>
+              <li>Jedes Jahr wieder prüfen</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-paywall>Pro holen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="narrow faq">
+        <h2>Häufige Fragen</h2>
+        <details><summary>Bis wann kann ich widersprechen?</summary><p>Einwendungen gegen die Abrechnung musst du spätestens bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung mitteilen (§ 556 Abs. 3 BGB). Besser ist es, das gleich zu erledigen, bevor du eine Nachzahlung leistest.</p></details>
+        <details><summary>Muss ich die Nachzahlung trotzdem zahlen?</summary><p>Den unstrittigen Teil solltest du fristgerecht zahlen. Für strittige Positionen kannst du bis zur Klärung bzw. bis zur Belegeinsicht ein Zurückbehaltungsrecht geltend machen. Das Widerspruchsschreiben formuliert das für dich.</p></details>
+        <details><summary>Woher kommen die Durchschnittswerte?</summary><p>Es sind gerundete bundesweite Orientierungswerte, angelehnt an veröffentlichte Betriebskostenspiegel. Je nach Region, Haus und Energiepreisen kann es große Unterschiede geben. Eine deutliche Abweichung ist deshalb kein Beweis für einen Fehler, aber ein guter Grund, die Belege anzufordern.</p></details>
+        <details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Das Tool zeigt dir typische Fehler und mögliche Ansprüche auf. Bei größeren Beträgen helfen Mietervereine oder Anwälte für Mietrecht.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
