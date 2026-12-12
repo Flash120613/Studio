@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vereinskasse online – Kassenbuch & Kassenbericht für Kassenwarte</title>
+  <meta name="description" content="Kassenbuch für kleine Vereine: Einnahmen und Ausgaben erfassen, Kassenbericht für die Mitgliederversammlung, Aufteilung nach Sphären und Spendenbescheinigungen. Ohne Anmeldung." />
+  <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>" />
+  <style>
+    :root { --accent: #1f7a44; }
+    .quick { display: grid; grid-template-columns: 145px 90px minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) 120px auto; gap: 8px; align-items: end; }
+    @media (max-width: 1000px) { .quick { grid-template-columns: 1fr 1fr; } .quick .wide { grid-column: 1 / -1; } }
+    .typ-toggle { display: inline-flex; border: 1px solid #cfd5dd; border-radius: 8px; overflow: hidden; }
+    .typ-toggle button { font: inherit; font-size: .88rem; font-weight: 600; border: 0; padding: 8px 12px; background: var(--surface); cursor: pointer; color: var(--muted); }
+    .typ-toggle button.on[data-typ="ein"] { background: var(--ok-soft); color: var(--ok); }
+    .typ-toggle button.on[data-typ="aus"] { background: var(--bad-soft); color: var(--bad); }
+    .typ-toggle button.on[data-typ="um"] { background: var(--accent-soft); color: var(--accent); }
+    td.ein { color: var(--ok); } td.aus { color: var(--bad); }
+    tr.editing td { background: var(--warn-soft); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <span class="eyebrow">Für Kassenwarte</span>
+        <h1>Die Vereinskasse, die sich der Kassenprüfer wünscht.</h1>
+        <p class="lead">Einnahmen und Ausgaben in Sekunden buchen, jederzeit den Kassenstand sehen und mit einem Klick den Kassenbericht für die Mitgliederversammlung drucken. Dazu die Aufteilung nach steuerlichen Sphären und Spendenbescheinigungen.</p>
+        <ul class="hero-points">
+          <li>Bar- & Bankkonten</li>
+          <li>Kassenbericht als PDF</li>
+          <li>Ideell · Vermögensverwaltung · Zweckbetrieb · wirtsch. Geschäftsbetrieb</li>
+          <li>Keine Anmeldung</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container no-print" id="app"><div class="card" id="editor"></div></section>
+
+    <section class="section no-print" id="preise">
+      <div class="container">
+        <h2>Preise</h2>
+        <p class="muted">Viele Kassenwarte zahlen Pro aus der Vereinskasse. Das ist eine ganz normale Vereinsausgabe.</p>
+        <div class="pricing mt-2">
+          <div class="price-card">
+            <h3>Kostenlos</h3><div class="price">0 €</div>
+            <ul>
+              <li>Bis 50 Buchungen pro Jahr</li>
+              <li>Mehrere Konten (Bar, Bank)</li>
+              <li>Kassenbericht mit Wasserzeichen</li>
+              <li class="no">Sphären-Auswertung</li>
+              <li class="no">Spendenbescheinigungen</li>
+              <li class="no">Export für Steuerberater (CSV)</li>
+            </ul>
+            <a class="btn btn-block" href="#app">Kostenlos starten</a>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro</h3><div class="price" data-price></div>
+            <div class="muted" style="font-size:.88rem">oder <span data-price-yearly></span> · monatlich kündbar</div>
+            <ul>
+              <li>Unbegrenzt viele Buchungen</li>
+              <li>Kassenbericht ohne Wasserzeichen</li>
+              <li>Auswertung nach den 4 Sphären + Warnung bei der 50.000-€-Grenze</li>
+              <li>Zuwendungsbestätigungen (Spendenquittungen) mit einem Klick</li>
+              <li>CSV-Export für Steuerberater & Excel</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-paywall>Pro holen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="narrow faq">
+        <h2>Häufige Fragen</h2>
+        <details><summary>Was sind die vier Sphären?</summary><p>Gemeinnützige Vereine müssen ihre Einnahmen und Ausgaben in vier Bereiche trennen: ideeller Bereich (Beiträge, Spenden), Vermögensverwaltung (Zinsen, langfristige Vermietung), Zweckbetrieb (z. B. Kursgebühren) und wirtschaftlicher Geschäftsbetrieb (z. B. Getränkeverkauf am Vereinsfest). Steuerpflichtig kann vor allem der letzte werden, wenn die Einnahmen dort 50.000 € im Jahr übersteigen.</p></details>
+        <details><summary>Darf unser Verein Spendenbescheinigungen ausstellen?</summary><p>Nur wenn er vom Finanzamt als gemeinnützig anerkannt ist (Freistellungsbescheid oder Feststellungsbescheid nach § 60a AO) und der Bescheid aktuell ist. Die Daten dazu trägst du einmal in den Einstellungen ein.</p></details>
+        <details><summary>Können mehrere Vorstandsmitglieder damit arbeiten?</summary><p>Die Daten liegen auf dem Gerät des Kassenwarts. Mit „Backup speichern“ kannst du die Kasse als Datei weitergeben, etwa an den Kassenprüfer oder deinen Nachfolger.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
