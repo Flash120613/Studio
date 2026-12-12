@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nebenkostenabrechnung erstellen – online, für private Vermieter</title>
+  <meta name="description" content="Nebenkostenabrechnung für Vermieter in 15 Minuten: Kostenarten nach BetrKV, Umlageschlüssel, Mieterwechsel, Heizkostenverordnung, fertiges PDF. Ohne Anmeldung, Daten bleiben auf deinem Gerät." />
+  <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>" />
+  <style>:root { --accent: #2f5bea; }</style>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <span class="eyebrow">Für private Vermieter</span>
+        <h1>Die Nebenkostenabrechnung, ohne einen Abend dafür zu opfern.</h1>
+        <p class="lead">Kosten eintragen, Umlageschlüssel wählen, fertig. Das Tool rechnet Mieterwechsel, Leerstand und Heizkosten nach Heizkostenverordnung tagesgenau und erstellt für jede Mietpartei eine saubere Abrechnung als PDF.</p>
+        <ul class="hero-points">
+          <li>Alle Kostenarten nach § 2 BetrKV</li>
+          <li>Mieterwechsel & Leerstand tagesgenau</li>
+          <li>Warnung bei nicht umlagefähigen Kosten</li>
+          <li>Keine Anmeldung, Daten bleiben bei dir</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container no-print" id="app">
+      <div class="app-layout">
+        <aside class="card" style="padding:14px">
+          <div class="row-between mb-2"><strong>Abrechnungen</strong><button class="btn btn-sm btn-primary" id="btn-new">+ Neu</button></div>
+          <ul class="side-list" id="list"></ul>
+          <hr style="border:0;border-top:1px solid var(--line);margin:14px 0" />
+          <div class="stack" style="font-size:.9rem">
+            <button class="btn btn-sm btn-block" id="btn-backup">⬇ Backup speichern</button>
+            <button class="btn btn-sm btn-block" id="btn-restore">⬆ Backup laden</button>
+            <button class="btn btn-sm btn-block" id="btn-example">Beispiel laden</button>
+          </div>
+          <div class="limit-bar mt-2" data-if-free>
+            <span>Kostenlos: 1 Abrechnung, bis 2 Mietparteien</span>
+          </div>
+        </aside>
+
+        <div id="editor"></div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="container">
+        <h2>So funktioniert's</h2>
+        <div class="grid grid-4 mt-2">
+          <div class="card"><h3>1. Objekt</h3><p class="muted mb-0">Adresse, Abrechnungszeitraum und deine Kontaktdaten.</p></div>
+          <div class="card"><h3>2. Mieter</h3><p class="muted mb-0">Wohnungen mit Fläche und wer wann wie lange dort gewohnt hat.</p></div>
+          <div class="card"><h3>3. Kosten</h3><p class="muted mb-0">Rechnungsbeträge eintragen und je Kostenart den Umlageschlüssel wählen.</p></div>
+          <div class="card"><h3>4. PDF</h3><p class="muted mb-0">Für jede Mietpartei eine nachvollziehbare Abrechnung mit Nachzahlung oder Guthaben.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print" id="preise">
+      <div class="container">
+        <h2>Preise</h2>
+        <p class="muted">Für ein kleines Haus reicht oft die kostenlose Version. Pro lohnt sich ab mehreren Wohnungen oder Objekten.</p>
+        <div class="pricing mt-2">
+          <div class="price-card">
+            <h3>Kostenlos</h3>
+            <div class="price">0 €</div>
+            <ul>
+              <li>1 Abrechnung</li>
+              <li>Bis zu 2 Mietparteien</li>
+              <li>Alle Umlageschlüssel & Heizkosten-V</li>
+              <li>PDF mit kleinem Wasserzeichen</li>
+              <li class="no">§ 35a-Bescheinigung</li>
+              <li class="no">Vorschlag neue Vorauszahlung</li>
+            </ul>
+            <a class="btn btn-block" href="#app">Kostenlos starten</a>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro <span class="badge badge-pro">beliebt</span></h3>
+            <div class="price" data-price></div>
+            <div class="muted" style="font-size:.88rem">oder <span data-price-yearly></span> · monatlich kündbar</div>
+            <ul>
+              <li>Unbegrenzt viele Abrechnungen & Objekte</li>
+              <li>Unbegrenzt viele Mietparteien</li>
+              <li>PDF ohne Wasserzeichen</li>
+              <li>Aufstellung haushaltsnaher Dienstleistungen (§ 35a EStG)</li>
+              <li>Vorschlag für neue Vorauszahlung</li>
+              <li>Alle Jahre übernehmen & vergleichen</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-paywall>Pro holen</button>
+          </div>
+        </div>
+        <p class="muted mt-2" style="font-size:.9rem">Tipp: Mit dem Komplett-Abo (<span data-bundle-price></span>) bekommst du alle 5 Tools.</p>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="narrow faq">
+        <h2>Häufige Fragen</h2>
+        <details><summary>Bis wann muss die Nebenkostenabrechnung beim Mieter sein?</summary><p>Spätestens 12 Monate nach Ende des Abrechnungszeitraums (§ 556 Abs. 3 BGB). Für das Jahr 2025 also bis zum 31.12.2026. Kommt sie später, kannst du in der Regel keine Nachzahlung mehr verlangen. Das Tool zeigt dir die Frist an.</p></details>
+        <details><summary>Welche Kosten darf ich umlegen?</summary><p>Die Betriebskosten nach § 2 Betriebskostenverordnung, z. B. Grundsteuer, Wasser, Müll, Gebäudereinigung, Versicherung, Hausmeister, wenn das im Mietvertrag vereinbart ist. Verwaltungskosten, Reparaturen, Instandhaltung und Bankgebühren gehören nicht dazu. Das Tool warnt dich, wenn du so etwas einträgst.</p></details>
+        <details><summary>Wie werden Heizkosten verteilt?</summary><p>Nach Heizkostenverordnung zu 50–70 % nach Verbrauch und den Rest nach Wohnfläche. Wähle bei der Kostenart den Schlüssel „Heizkosten-V“, trage den Verbrauchsanteil und die Zählerwerte ein. Den Rest rechnet das Tool.</p></details>
+        <details><summary>Wo werden meine Daten gespeichert?</summary><p>Nur in deinem Browser auf deinem Gerät. Nichts wird an uns übertragen. Speichere dir zwischendurch ein Backup, besonders bevor du den Browser-Verlauf löschst.</p></details>
+        <details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Das Tool hilft beim Rechnen und Formatieren. Ob eine Kostenart umlegbar ist, hängt auch von deinem Mietvertrag ab. Im Zweifel frag einen Haus- und Grundbesitzerverein.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
