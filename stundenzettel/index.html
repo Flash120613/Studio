@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minijob-Stundenzettel online – Arbeitszeit erfassen nach Mindestlohngesetz</title>
+  <meta name="description" content="Stundenzettel für Minijobber: Arbeitszeiten erfassen, Mindestlohn und 603-€-Grenze automatisch prüfen, Pausenregeln checken, monatlich als PDF zum Unterschreiben. Kostenlos starten." />
+  <link rel="stylesheet" href="../shared/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>" />
+  <style>
+    :root { --accent: #6a3fd1; }
+    .entry-grid { display: grid; grid-template-columns: 150px 110px 110px 100px minmax(0,1fr) auto; gap: 8px; align-items: end; }
+    @media (max-width: 760px) { .entry-grid { grid-template-columns: 1fr 1fr; } .entry-grid .wide { grid-column: 1 / -1; } }
+    .month-nav { display: flex; align-items: center; gap: 6px; }
+    .month-nav strong { min-width: 150px; text-align: center; }
+    .gauge { height: 12px; background: var(--surface-2); border-radius: 99px; overflow: hidden; position: relative; }
+    .gauge span { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
+    .gauge.over span { background: var(--bad); }
+    .gauge.near span { background: #e0a100; }
+    .live { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .year-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 120px; }
+    .year-grid .bar { background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+    .year-grid .bar.over { background: var(--bad); }
+    .year-labels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; font-size: .75rem; color: var(--muted); text-align: center; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero no-print">
+      <div class="container">
+        <span class="eyebrow">Für Arbeitgeber & Minijobber</span>
+        <h1>Stundenzettel für Minijobs, die automatisch mitdenken.</h1>
+        <p class="lead">Arbeitszeiten in Sekunden eintragen oder per Stempeluhr erfassen. Das Tool prüft Mindestlohn, die 603-€-Grenze und die Pausenregeln. Am Monatsende druckst du den fertigen Stundenzettel zum Unterschreiben.</p>
+        <ul class="hero-points">
+          <li>Aufzeichnungspflicht nach § 17 MiLoG</li>
+          <li>Warnung vor Überschreiten der Minijob-Grenze</li>
+          <li>Stempeluhr fürs Handy</li>
+          <li>Keine Anmeldung</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container no-print" id="app">
+      <div class="app-layout">
+        <aside class="card" style="padding:14px">
+          <div class="row-between mb-2"><strong>Mitarbeiter</strong><button class="btn btn-sm btn-primary" id="btn-new">+ Neu</button></div>
+          <ul class="side-list" id="list"></ul>
+          <hr style="border:0;border-top:1px solid var(--line);margin:14px 0" />
+          <div class="stack">
+            <button class="btn btn-sm btn-block" id="btn-backup">⬇ Backup speichern</button>
+            <button class="btn btn-sm btn-block" id="btn-restore">⬆ Backup laden</button>
+          </div>
+          <div class="limit-bar mt-2" data-if-free><span>Kostenlos: 1 Mitarbeiter</span></div>
+        </aside>
+        <div id="editor"></div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="container">
+        <h2>Warum das wichtig ist</h2>
+        <div class="grid grid-3 mt-2">
+          <div class="card"><h3>📋 Pflicht seit 2015</h3><p class="muted mb-0">Für Minijobber müssen Beginn, Ende und Dauer der Arbeitszeit spätestens 7 Tage später aufgezeichnet und 2 Jahre aufbewahrt werden. Bei Verstößen drohen Bußgelder bis 30.000 €.</p></div>
+          <div class="card"><h3>💶 Grenze 603 €</h3><p class="muted mb-0">Wer die Minijob-Grenze regelmäßig überschreitet, wird sozialversicherungspflichtig, oft rückwirkend. Das Tool zeigt dir jederzeit, wie viele Stunden noch gehen.</p></div>
+          <div class="card"><h3>⏸ Pausen</h3><p class="muted mb-0">Ab 6 Stunden Arbeit sind 30 Minuten Pause Pflicht, ab 9 Stunden 45 Minuten. Das Tool warnt bei Verstößen gegen das Arbeitszeitgesetz.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print" id="preise">
+      <div class="container">
+        <h2>Preise</h2>
+        <div class="pricing mt-2">
+          <div class="price-card">
+            <h3>Kostenlos</h3><div class="price">0 €</div>
+            <ul>
+              <li>1 Mitarbeiter</li>
+              <li>Alle Prüfungen (Mindestlohn, Grenze, Pausen)</li>
+              <li>Stempeluhr</li>
+              <li>Monats-PDF mit Wasserzeichen</li>
+              <li class="no">Jahresübersicht</li>
+              <li class="no">CSV-Export fürs Lohnbüro</li>
+            </ul>
+            <a class="btn btn-block" href="#app">Kostenlos starten</a>
+          </div>
+          <div class="price-card featured">
+            <h3>Pro <span class="badge badge-pro">für Betriebe</span></h3><div class="price" data-price></div>
+            <div class="muted" style="font-size:.88rem">oder <span data-price-yearly></span> · monatlich kündbar</div>
+            <ul>
+              <li>Unbegrenzt viele Mitarbeiter</li>
+              <li>PDF ohne Wasserzeichen</li>
+              <li>Jahresübersicht mit Grenz-Prüfung (Jahresverdienst)</li>
+              <li>CSV-Export für Lohnbüro & Steuerberater</li>
+              <li>Alle Monate auf einmal drucken</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-paywall>Pro holen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section no-print">
+      <div class="narrow faq">
+        <h2>Häufige Fragen</h2>
+        <details><summary>Wie hoch sind Mindestlohn und Minijob-Grenze 2026?</summary><p>Der Mindestlohn liegt 2026 bei 13,90 € pro Stunde, die Minijob-Grenze bei 603 € im Monat. Ab 2027 steigt der Mindestlohn auf 14,60 €. Die Grenze passt sich dann automatisch an (633 €). Das Tool kennt die Werte und nimmt automatisch den richtigen für den jeweiligen Monat.</p></details>
+        <details><summary>Was passiert, wenn ein Minijobber in einem Monat mehr verdient?</summary><p>Ein gelegentliches und unvorhersehbares Überschreiten ist in höchstens zwei Monaten pro Jahr erlaubt (z. B. Krankheitsvertretung). Entscheidend ist der Jahresverdienst. Pro zeigt dir die Jahresübersicht.</p></details>
+        <details><summary>Gilt die Aufzeichnungspflicht auch im Privathaushalt?</summary><p>Nein. Minijobs in Privathaushalten (z. B. Putzhilfe, Babysitter über das Haushaltsscheckverfahren) sind von § 17 MiLoG ausgenommen. Ein Stundenzettel ist trotzdem sinnvoll, damit beide wissen, was abgerechnet wird.</p></details>
+        <details><summary>Ist das eine Rechtsberatung?</summary><p>Nein. Das Tool hilft beim Erfassen und Prüfen. Bei Fragen zur Anmeldung oder Abgaben hilft die Minijob-Zentrale.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="../shared/config.js"></script>
+  <script src="../shared/app.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
